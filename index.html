@@ -1,0 +1,304 @@
+<!DOCTYPE html>  
+<html lang="en">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<title>For My Favorite Person ❤️</title>  
+  
+<style>  
+:root{ --pink:#ff4d6d; }  
+*{margin:0;padding:0;box-sizing:border-box;}  
+  
+body{  
+  height:100vh;  
+  background:linear-gradient(120deg,#fff0f3,#ffe5ec,#fff0f3);  
+  background-size:400% 400%;  
+  animation:bgMove 12s ease infinite;  
+  font-family:'Segoe UI',sans-serif;  
+  overflow:hidden;  
+  display:flex;  
+  justify-content:center;  
+  align-items:center;  
+  color:#444;  
+}  
+@keyframes bgMove{  
+  0%{background-position:0% 50%;}  
+  50%{background-position:100% 50%;}  
+  100%{background-position:0% 50%;}  
+}  
+  
+#tapOverlay{  
+  position:fixed;  
+  inset:0;  
+  background:rgba(255,77,109,.25);  
+  display:flex;  
+  justify-content:center;  
+  align-items:center;  
+  z-index:9999;  
+}  
+.tapText{  
+  background:#ff4d6d;  
+  color:white;  
+  padding:20px 30px;  
+  border-radius:30px;  
+  animation:pulse 1.5s infinite;  
+}  
+@keyframes pulse{50%{transform:scale(1.08);}}  
+  
+.heart{  
+  position:absolute;  
+  bottom:-20px;  
+  color:var(--pink);  
+  animation:float 6s linear forwards;  
+  pointer-events:none;  
+}  
+@keyframes float{  
+  to{transform:translateY(-120vh) rotate(360deg);opacity:0;}  
+}  
+  
+.container{width:90%;max-width:450px;z-index:10;}  
+.card{  
+  display:none;  
+  padding:30px;  
+  border-radius:25px;  
+  background:rgba(255,255,255,.6);  
+  backdrop-filter:blur(14px);  
+  box-shadow:0 20px 40px rgba(255,77,109,.25);  
+  text-align:center;  
+  animation:fadeUp .6s ease;  
+}  
+.card.active{display:block;}  
+@keyframes fadeUp{  
+  from{opacity:0;transform:translateY(30px);}  
+  to{opacity:1;transform:translateY(0);}  
+}  
+  
+h1{color:var(--pink);}  
+button{  
+  margin:10px;  
+  padding:12px 28px;  
+  border:none;  
+  border-radius:50px;  
+  background:var(--pink);  
+  color:white;  
+  font-size:1rem;  
+  cursor:pointer;  
+}  
+  
+.big-heart{  
+  font-size:55px;  
+  animation:pulseHeart 1.4s infinite;  
+}  
+@keyframes pulseHeart{50%{transform:scale(1.3);}}  
+  
+.type{  
+  background:#fff;  
+  padding:18px;  
+  border-radius:15px;  
+  border-left:5px solid var(--pink);  
+  text-align:left;  
+  font-style:italic;  
+  white-space:pre-line;  
+}  
+  
+.slider{height:200px;border-radius:15px;overflow:hidden;}  
+.slide{height:100%;background-size:cover;background-position:center;display:none;}  
+.slide.active{display:block;}  
+  
+.song{background:linear-gradient(135deg,#ff758c,#ff7eb3);color:white;}  
+.song h1{color:white;}  
+  
+#cover{  
+  width:180px;height:180px;  
+  border-radius:20px;  
+  background:url('cover.jpg') center/cover no-repeat;  
+  margin:15px auto;  
+  opacity:0;  
+  transform:scale(0);  
+  transition:1s;  
+}  
+#cover.show{opacity:1;transform:scale(1);}  
+  
+#lyrics{font-style:italic;min-height:80px;}  
+</style>  
+</head>  
+  
+<body>  
+  
+<div id="tapOverlay" onclick="startMusic()">  
+  <div class="tapText">❤️ Tap once ❤️</div>  
+</div>  
+  
+<audio id="bgMusic" loop>  
+  <source src="romantic.mp3">  
+</audio>  
+<audio id="mySong">  
+  <source src="mysong.mp3">  
+</audio>  
+  
+<div class="container">  
+  
+<section class="card active">  
+  <div class="big-heart">❤️</div>  
+  <h1>Hey My Love ✨</h1>  
+  <button onclick="go('letter')">Open 💌</button>  
+</section>  
+  
+<section class="card" id="letter">  
+  <h1>A Letter For You 💌</h1>  
+  <div class="type" id="letterText"></div>  
+  <button onclick="go('memories')">Next</button>  
+</section>  
+  
+<section class="card" id="memories">  
+  <h1>Us 💞</h1>  
+  <div class="slider">  
+    <div class="slide active" style="background-image:url('photo1.jpg')"></div>  
+    <div class="slide" style="background-image:url('photo2.jpg')"></div>  
+    <div class="slide" style="background-image:url('photo3.jpg')"></div>  
+  </div>  
+  <button onclick="go('surprise')">Next</button>  
+</section>  
+  
+<section class="card" id="surprise">  
+  <h1>I have a surprise for you 😌</h1>  
+  <p>Do you want to see?</p>  
+  <button onclick="go('heartSurprise')">Yes</button>  
+  <button onclick="tryAgain()">No</button>  
+</section>  
+  
+<section class="card" id="heartSurprise">  
+  <div class="big-heart">💖</div>  
+  <h1>I have written a song for you, cutie 💕</h1>  
+  <p>Do you want to listen?</p>  
+  <button onclick="playSong()">Yes</button>  
+  <button onclick="tryAgain()">No</button>  
+</section>  
+  
+<section class="card song" id="song">  
+  <h1>🎶 This song is for you 🎶</h1>  
+  <div id="cover"></div>  
+  <div id="lyrics"></div>  
+  <button onclick="skipSong()">⏭️ Skip Song ❤️</button>  
+</section>  
+  
+<section class="card" id="wish">  
+  <h1>Happy New Year ❤️</h1>  
+  <p style="line-height:1.6;font-size:1.05rem;">  
+    Happy New Year, my love ❤️🎆<br>  
+    A new year is starting,<br>  
+    but my love for you is still same and forever 💫<br>  
+    I know you are far away but<br>  
+    you are always in my heart 🤍<br><br>  
+  
+    Your smile makes me happy,<br>  
+    and thinking about you that makes my day better 🌸<br><br>  
+  
+    This New Year, I wish for more love,<br>  
+    more smiles, and make more beautiful moments together 💕<br><br>  
+  
+    No matter where we are,<br>  
+    you are my home and my happiness 🫶<br><br>  
+  
+    <b>I luv u meri bachhi 😘</b>  
+  </p>  
+</section>  
+  
+</div>  
+  
+<script>  
+function createHeart(){  
+  const h=document.createElement("div");  
+  h.className="heart";  
+  h.innerText="❤️";  
+  h.style.left=Math.random()*100+"vw";  
+  h.style.fontSize=16+Math.random()*20+"px";  
+  document.body.appendChild(h);  
+  setTimeout(()=>h.remove(),6000);  
+}  
+setInterval(createHeart,350);  
+function burst(){for(let i=0;i<25;i++)setTimeout(createHeart,i*80);}  
+  
+const bg=document.getElementById("bgMusic");  
+const song=document.getElementById("mySong");  
+function startMusic(){  
+  bg.volume=0.4; bg.play();  
+  document.getElementById("tapOverlay").style.display="none";  
+  burst();  
+}  
+  
+function go(id){  
+  document.querySelectorAll(".card").forEach(c=>c.classList.remove("active"));  
+  document.getElementById(id).classList.add("active");  
+  if(id==="letter") typeLetter();  
+}  
+  
+function tryAgain(){alert("Cutie try again 😄"); burst();}  
+  
+const text=`My love 💕  
+I don’t need perfect moments, I just need you in my present and in my future.  
+I hope one day this distance will end and until that day comes,  
+please remember… koi hai jo tumhe after your parents se zyada pyaar karta hai 🫶  
+
+When you say I miss you,  
+I feel like main tumhe kitna miss karta hu  
+aur kitna miss kiya — kaise bataun.  
+
+Main last me yahi bolna chahunga ki  
+
+you complete me ❤️  
+
+Your love  
+Shivam Yadav`;  
+
+let i=0;  
+function typeLetter(){  
+  const el=document.getElementById("letterText");  
+  if(i<text.length){  
+    el.innerHTML+=text.charAt(i++);  
+    setTimeout(typeLetter,40);  
+  }  
+}  
+  
+let s=0;  
+setInterval(()=>{  
+  const slides=document.querySelectorAll(".slide");  
+  slides.forEach(x=>x.classList.remove("active"));  
+  s=(s+1)%slides.length;  
+  slides[s].classList.add("active");  
+},3000);  
+  
+const lyrics=[  
+ "This song is only for you 💕",  
+ "Every word comes from my heart",  
+ "You are my favorite feeling",  
+ "Forever… it's always you ❤️"  
+];  
+let l=0, timer;  
+  
+function playSong(){  
+  bg.pause();  
+  go("song");  
+  song.play();  
+  document.getElementById("cover").classList.add("show");  
+  burst();  
+  
+  timer=setInterval(()=>{  
+    document.getElementById("lyrics").innerText=lyrics[l];  
+    l=(l+1)%lyrics.length;  
+  },3000);  
+  
+  song.addEventListener("timeupdate",()=>{  
+    const h=document.querySelector(".big-heart");  
+    if(h) h.style.transform=`scale(${1+Math.sin(song.currentTime*4)*0.2})`;  
+  });  
+  
+  song.onended=()=>{ endSongFlow(); };  
+}  
+  
+function skipSong(){ song.pause(); endSongFlow(); }  
+function endSongFlow(){ clearInterval(timer); burst(); go("wish"); }  
+</script>  
+  
+</body>  
+</html>
